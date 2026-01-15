@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ruta de la Vida - IES Arucas Domingo Rivero</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blood-primary': '#D32F2F',
+                        'blood-dark': '#B71C1C',
+                        'blood-light': '#FFCDD2',
+                        'ui-dark': '#1E293B',
+                        'ui-gray': '#F1F5F9',
+                        'accent-blue': '#0EA5E9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'enter-up': 'enterUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'stamp': 'stamp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        enterUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        stamp: {
+                            '0%': { transform: 'scale(2)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fuente Inter para un look moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Utilidades Visuales */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-primary:hover::after { opacity: 1; }
+
+        /* Estilo Triage Stamp */
+        .stamp-approved {
+            border: 3px solid #16a34a;
+            color: #16a34a;
+            transform: rotate(-15deg);
+        }
+        .stamp-rejected {
+            border: 3px solid #dc2626;
+            color: #dc2626;
+            transform: rotate(15deg);
+        }
+
+        /* Líquido Sangre */
+        .blood-liquid {
+            background: linear-gradient(to top, #991b1b, #ef4444);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+            transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .level-node {
+            transition: all 0.3s;
+        }
+        .level-node.locked { filter: grayscale(1); opacity: 0.6; }
+        .level-node.unlocked:hover { transform: scale(1.02); }
+
+        /* Scrollbar oculta */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="h-screen flex flex-col text-ui-dark overflow-hidden selection:bg-blood-light selection:text-blood-dark">
+
+    <!-- HEADER PREMIUM -->
+    <header class="h-20 flex-shrink-0 z-50 glass-card border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 h-full flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-4 group cursor-default">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blood-primary to-blood-dark flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition duration-300">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-gray-900 leading-none">IES Arucas</h1>
+                    <p class="text-xs font-bold text-blood-primary tracking-[0.15em] uppercase mt-1">Domingo Rivero</p>
+                </div>
+            </div>
+
+            <!-- Stats HUD -->
+            <div id="stats-panel" class="hidden md:flex items-center gap-8 animate-enter-up">
+                
+                <!-- Vidas -->
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Equipo Médico</span>
+                    <div id="lives-container" class="flex gap-1.5 text-xl filter drop-shadow-sm">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <div class="h-8 w-px bg-gray-300"></div>
+                
+                <!-- Sangre -->
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Reserva Total</span>
+                        <span class="font-mono font-bold text-xl text-gray-800"><span id="score-val">0</span> ml</span>
+                    </div>
+                    <div class="h-12 w-8 bg-gray-200 rounded-full border-2 border-gray-300 relative overflow-hidden shadow-inner">
+                        <div id="blood-fill" class="absolute bottom-0 w-full h-0 blood-liquid"></div>
+                        <!-- Brillo del tubo -->
+                        <div class="absolute top-0 left-1 w-2 h-full bg-white opacity-20 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Combo Counter (Oculto por defecto) -->
+                <div id="combo-badge" class="hidden bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full font-bold text-sm shadow-lg transform scale-110 animate-bounce">
+                    x1 COMBO
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="flex-grow relative flex items-center justify-center p-4 md:p-8 overflow-y-auto">
+        
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute top-10 right-10 opacity-5 animate-float pointer-events-none">
+            <svg class="w-64 h-64 text-blood-primary" fill="currentColor" viewBox="0 0 200 200"><path d="M42.7,-72.2C54.8,-66.8,63.6,-54.2,70.5,-41.8C77.4,-29.4,82.4,-17.2,80.8,-5.8C79.2,5.7,71.1,16.4,63.4,26.5C55.7,36.6,48.4,46.1,39.3,53.2C30.2,60.3,19.3,65,7.9,66.3C-3.5,67.6,-15.4,65.5,-26.1,60C-36.8,54.5,-46.3,45.6,-55.3,35.4C-64.3,25.2,-72.8,13.7,-74.3,1.3C-75.8,-11.1,-70.3,-24.4,-61.6,-35.3C-52.9,-46.2,-41,-54.7,-29.3,-60.3C-17.6,-65.9,-6.1,-68.6,6.3,-69.6C18.7,-70.6,30.6,-80.7,42.7,-72.2Z" transform="translate(100 100)" /></svg>
+        </div>
+        <div class="absolute bottom-10 left-10 opacity-5 animate-float pointer-events-none" style="animation-delay: 2s;">
+            <svg class="w-48 h-48 text-accent-blue" fill="currentColor" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" /></svg>
+        </div>
+
+        <!-- 1. PANTALLA INICIO (LANDING) -->
+        <section id="screen-start" class="max-w-5xl w-full bg-white rounded-[2rem] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px] animate-enter-up">
+            
+            <div class="md:w-5/12 bg-gradient-to-br from-blood-primary to-blood-dark text-white p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiI+CjxwYXRoIGQ9Ik0yMCA1bDUgMTBoMTBsLTEwIDVsNSAxMC0xMC01LTEwIDUgNS0xMC0xMC01aDEweiIvPgo8L3N2Zz4=')]"></div>
+                
+                <div>
+                    <span class="inline-block bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold tracking-widest mb-4">JUEGO EDUCATIVO</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Cada gota<br>cuenta una<br>historia.</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <p class="text-blood-light font-medium text-sm leading-relaxed border-l-2 border-white/30 pl-4">
+                        Bienvenido a la campaña oficial del IES Arucas Domingo Rivero. Tu misión es coordinar la jornada de donación y salvar vidas reales.
+                    </p>
+                    <div class="flex items-center gap-3 text-xs font-bold opacity-80">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400"></span> 3 NIVELES</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-400"></span> CERTIFICADO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-7/12 p-10 flex flex-col items-center justify-center bg-white relative">
+                <div class="w-full max-w-md space-y-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Comienza tu formación</h3>
+                        <p class="text-gray-500 text-sm">Completa la ruta para convertirte en Coordinador.</p>
+                    </div>
+
+                    <div class="grid gap-4">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-gray-200 transition">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl">🎓</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Academia</h4>
+                                <p class="text-xs text-gray-500">Domina la teoría básica.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-gray-200 transition">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-xl">🕵️</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Detective</h4>
+                                <p class="text-xs text-gray-500">Desmiente mitos urbanos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-gray-200 transition">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 text-green-600 flex items-center justify-center text-xl">🩺</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">Triaje</h4>
+                                <p class="text-xs text-gray-500">Toma decisiones médicas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="game.goToMap()" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg flex items-center justify-center gap-2 group">
+                        INICIAR RUTA
+                        <svg class="w-5 h-5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PANTALLA MAPA (VERTICAL TIMELINE) -->
+        <section id="screen-map" class="hidden w-full max-w-xl animate-enter-up">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-extrabold text-gray-900">Ruta de Formación</h2>
+                <p class="text-gray-500 text-sm mt-2">Desbloquea cada fase para avanzar.</p>
+            </div>
+
+            <div class="relative space-y-8 pl-8 md:pl-0">
+                <!-- Línea central de conexión -->
+                <div class="absolute left-8 md:left-1/2 top-4 bottom-4 w-1 bg-gray-200 -ml-0.5 md:-ml-0.5 -z-10 rounded-full"></div>
+
+                <!-- Nivel 1 -->
+                <div id="level-1-card" class="level-node relative md:w-1/2 md:ml-auto md:pl-8" onclick="game.startLevel(1)">
+                    <div class="absolute left-[-42px] md:left-[-42px] top-4 w-10 h-10 rounded-full border-4 border-white shadow-md bg-gray-300 z-10 flex items-center justify-center font-bold text-white level-badge">1</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 cursor-pointer card-content">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded uppercase tracking-wide">Quiz</span>
+                            <span class="status-text text-xs font-bold text-gray-400">BLOQUEADO</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800">Conceptos Básicos</h3>
+                        <p class="text-sm text-gray-500 mt-1">Fundamentos de la donación.</p>
+                    </div>
+                </div>
+
+                <!-- Nivel 2 -->
+                <div id="level-2-card" class="level-node relative md:w-1/2 md:mr-auto md:pr-8 md:text-right" onclick="game.startLevel(2)">
+                    <div class="absolute left-[-42px] md:left-auto md:right-[-42px] top-4 w-10 h-10 rounded-full border-4 border-white shadow-md bg-gray-300 z-10 flex items-center justify-center font-bold text-white level-badge">2</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 opacity-60 cursor-not-allowed card-content">
+                        <div class="flex justify-between items-start mb-2 md:flex-row-reverse">
+                            <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded uppercase tracking-wide">Mitos</span>
+                            <span class="status-text text-xs font-bold text-gray-400">BLOQUEADO</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800">Verdad o Mentira</h3>
+                        <p class="text-sm text-gray-500 mt-1">Desmontando creencias falsas.</p>
+                    </div>
+                </div>
+
+                <!-- Nivel 3 -->
+                <div id="level-3-card" class="level-node relative md:w-1/2 md:ml-auto md:pl-8" onclick="game.startLevel(3)">
+                    <div class="absolute left-[-42px] md:left-[-42px] top-4 w-10 h-10 rounded-full border-4 border-white shadow-md bg-gray-300 z-10 flex items-center justify-center font-bold text-white level-badge">3</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 opacity-60 cursor-not-allowed card-content">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded uppercase tracking-wide">Simulación</span>
+                            <span class="status-text text-xs font-bold text-gray-400">BLOQUEADO</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800">Sala de Triaje</h3>
+                        <p class="text-sm text-gray-500 mt-1">Evalúa pacientes reales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. JUEGO: QUIZ -->
+        <section id="game-quiz" class="hidden w-full max-w-2xl animate-enter-up">
+            <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <!-- Barra de progreso superior -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-gray-100">
+                    <div id="quiz-progress-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <div class="mt-4 flex justify-between items-center mb-8">
+                    <span class="text-blue-600 font-bold text-sm bg-blue-50 px-3 py-1 rounded-full border border-blue-100">FASE 1: ACADEMIA</span>
+                    <span class="text-gray-400 font-mono text-sm font-bold" id="quiz-counter">1/5</span>
+                </div>
+                
+                <h3 id="quiz-question" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-8 leading-snug">
+                    ¿Pregunta de carga?
+                </h3>
+
+                <div id="quiz-options" class="grid gap-3">
+                    <!-- Opciones JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. JUEGO: MITOS (BINARIO) -->
+        <section id="game-binary" class="hidden w-full max-w-xl animate-enter-up">
+            <div class="relative">
+                <!-- Personaje que habla -->
+                <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-24 h-24 bg-white rounded-full p-2 shadow-xl border-4 border-purple-50 z-10">
+                    <div class="w-full h-full bg-purple-100 rounded-full flex items-center justify-center text-4xl">
+                        🗣️
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-[2.5rem] pt-16 pb-10 px-10 text-center mt-6">
+                    <div class="mb-2">
+                        <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Afirmación del Ciudadano</span>
+                    </div>
+                    
+                    <p id="binary-statement" class="text-2xl font-bold text-gray-800 mb-10 min-h-[5rem] flex items-center justify-center">
+                        "..."
+                    </p>
+
+                    <div class="flex gap-4">
+                        <button onclick="game.handleBinary(false)" class="flex-1 bg-white border-2 border-red-100 hover:border-red-500 hover:bg-red-50 text-red-600 p-6 rounded-2xl transition group shadow-sm hover:shadow-md">
+                            <span class="block text-3xl mb-2 group-hover:scale-110 transition">🚫</span>
+                            <span class="font-bold text-sm uppercase">Es un Mito</span>
+                        </button>
+                        <button onclick="game.handleBinary(true)" class="flex-1 bg-white border-2 border-green-100 hover:border-green-500 hover:bg-green-50 text-green-600 p-6 rounded-2xl transition group shadow-sm hover:shadow-md">
+                            <span class="block text-3xl mb-2 group-hover:scale-110 transition">✅</span>
+                            <span class="font-bold text-sm uppercase">Es Verdad</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. JUEGO: TRIAJE (TABLET MODERNA) -->
+        <section id="game-triage" class="hidden w-full max-w-5xl flex flex-col md:flex-row gap-6 items-start animate-enter-up h-full md:h-auto">
+            
+            <!-- Dispositivo de Triaje (Tablet UI) -->
+            <div class="w-full md:w-2/3 bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden relative">
+                <!-- Header Tablet -->
+                <div class="bg-ui-dark text-white p-4 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="font-mono text-xs opacity-70">SISTEMA TRIAJE v2.4</div>
+                </div>
+
+                <!-- Contenido Paciente -->
+                <div class="p-8 relative">
+                    <!-- Sello de Feedback (Absoluto) -->
+                    <div id="triage-stamp" class="hidden absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-black text-6xl uppercase tracking-widest opacity-0 z-20 pointer-events-none" style="text-shadow: 0 0 20px rgba(255,255,255,0.8);">
+                        APROBADO
+                    </div>
+
+                    <div class="flex items-start gap-6 mb-8">
+                        <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center text-4xl border border-gray-200" id="triage-avatar">
+                            👤
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Paciente #<span id="triage-id">001</span></h2>
+                            <span class="text-sm bg-gray-100 text-gray-500 px-2 py-1 rounded">Esperando evaluación...</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Edad</span>
+                            <div class="text-xl font-bold text-gray-800" id="triage-age">--</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Peso</span>
+                            <div class="text-xl font-bold text-gray-800" id="triage-weight">--</div>
+                        </div>
+                        <div class="col-span-2 bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <span class="text-xs font-bold text-blue-400 uppercase mb-1 block">Historial / Notas</span>
+                            <div class="text-lg font-medium text-blue-900" id="triage-history">--</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 pt-4 border-t border-gray-100">
+                        <button onclick="game.handleTriage(false)" class="flex-1 bg-red-50 text-red-700 font-bold py-4 rounded-xl hover:bg-red-600 hover:text-white transition border border-red-200">
+                            RECHAZAR
+                        </button>
+                        <button onclick="game.handleTriage(true)" class="flex-1 bg-green-50 text-green-700 font-bold py-4 rounded-xl hover:bg-green-600 hover:text-white transition border border-green-200">
+                            APTO
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Lateral de Ayuda -->
+            <div class="w-full md:w-1/3 bg-white/80 backdrop-blur rounded-3xl border border-blue-100 p-6 shadow-lg text-sm">
+                <h4 class="font-bold text-blue-800 text-lg mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Protocolo IES
+                </h4>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">✓</span>
+                        <p class="text-gray-600">Edad: <strong>18 a 65 años</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">✓</span>
+                        <p class="text-gray-600">Peso: Mínimo <strong>50 kg</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-red-500 font-bold">⚠</span>
+                        <p class="text-gray-600"><strong>Tatuajes/Piercing:</strong> Esperar 4 meses.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-red-500 font-bold">⚠</span>
+                        <p class="text-gray-600"><strong>Dentista:</strong> 1 día (empaste) o 7 días (extracción).</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-red-500 font-bold">⚠</span>
+                        <p class="text-gray-600"><strong>Viajes:</strong> 6 meses para zonas malaria/tropicales.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">✓</span>
+                        <p class="text-gray-600"><strong>Medicamentos:</strong> Analgésicos/Alergia suelen ser OK.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PANTALLA FINAL -->
+        <section id="screen-end" class="hidden w-full max-w-2xl text-center animate-enter-up">
+            <div class="glass-card rounded-[3rem] p-12 border-t-8 border-blood-primary">
+                <div class="w-32 h-32 mx-auto bg-gradient-to-tr from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center text-6xl shadow-xl mb-6 animate-pulse-slow">
+                    🏆
+                </div>
+                
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-2">¡Jornada Completada!</h2>
+                <p class="text-gray-500 mb-10 text-lg">Has coordinado el evento con éxito.</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-10">
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Volumen Total</span>
+                        <span class="text-4xl font-extrabold text-blood-primary tracking-tight"><span id="end-score">0</span><span class="text-lg text-gray-400 ml-1">ml</span></span>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Calificación</span>
+                        <span class="text-xl font-bold text-blue-600" id="end-rank">--</span>
+                    </div>
+                </div>
+
+                <button onclick="game.resetGame()" class="btn-primary px-10 py-4 rounded-full text-white font-bold text-lg shadow-xl hover:shadow-2xl transform transition hover:-translate-y-1">
+                    VOLVER A PARTICIPAR
+                </button>
+            </div>
+        </section>
+
+        <!-- FEEDBACK MODAL -->
+        <div id="feedback-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-ui-dark/80 backdrop-blur-sm transition-opacity" onclick="game.closeFeedback()"></div>
+            <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl transform transition-all scale-100 relative z-10 animate-enter-up">
+                
+                <div id="feedback-icon-container" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner">
+                    <!-- Icono -->
+                </div>
+                
+                <h3 id="feedback-title" class="text-2xl font-extrabold mb-2 text-gray-800">--</h3>
+                <p id="feedback-msg" class="text-gray-600 mb-8 leading-relaxed">--</p>
+                
+                <button onclick="game.closeFeedback()" class="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-black transition shadow-lg">
+                    CONTINUAR
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        // --- BASE DE DATOS AMPLIADA ---
+        const GAME_DATA = {
+            // Nivel 1: Conceptos (5 Preguntas)
+            level1: [
+                { q: "¿Cuál es el componente de la sangre que transporta oxígeno?", options: ["Glóbulos Blancos", "Glóbulos Rojos", "Plaquetas", "Plasma"], correct: 1, expl: "Los glóbulos rojos (eritrocitos) llevan el oxígeno a los tejidos gracias a la hemoglobina." },
+                { q: "¿Cuánto tiempo mínimo debe pasar entre donaciones de sangre total?", options: ["1 semana", "1 mes", "2 meses", "6 meses"], correct: 2, expl: "Mínimo 2 meses. Los hombres pueden donar hasta 4 veces al año y las mujeres 3 veces." },
+                { q: "¿Para qué sirven principalmente las plaquetas donadas?", options: ["Para pacientes con cáncer/leucemia", "Para quemaduras leves", "Para el colesterol", "Para la vista"], correct: 0, expl: "Las plaquetas son vitales para detener hemorragias, especialmente en pacientes con cáncer o leucemia." },
+                { q: "¿Qué documento NO es válido para identificarse al donar?", options: ["DNI / NIE", "Pasaporte", "Carnet de Conducir", "Carnet de la Biblioteca"], correct: 3, expl: "Necesitas un documento oficial con foto expedido por la autoridad competente." },
+                { q: "¿Es obligatorio desayunar antes de donar?", options: ["No, hay que ir en ayunas", "Sí, hay que comer algo ligero", "Sí, una comida muy copiosa", "Da igual"], correct: 1, expl: "¡Nunca en ayunas! Es importante haber tomado líquidos y alimentos ligeros (evitando muchas grasas)." }
+            ],
+            // Nivel 2: Mitos (6 Casos)
+            level2: [
+                { statement: "Tengo hipertensión y tomo pastillas, así que no puedo donar.", isTruth: false, expl: "¡MITO! Si tienes la tensión controlada con medicación y está en rangos normales al momento de la donación, SÍ puedes." },
+                { statement: "Me hice un piercing en la oreja hace 2 meses.", isTruth: false, expl: "VERDAD (Rechazo). Debes esperar 4 meses tras un piercing o tatuaje por seguridad (ventana inmunológica)." },
+                { statement: "La sangre donada se analiza siempre antes de usarla.", isTruth: true, expl: "¡VERDAD! Toda bolsa se somete a rigurosos análisis de VIH, Hepatitis, etc., para garantizar la seguridad total." },
+                { statement: "Soy fumador, mi sangre está 'contaminada'.", isTruth: false, expl: "¡MITO! Fumar no te impide donar. Solo se recomienda no fumar 2 horas después para evitar mareos." },
+                { statement: "Peso 48 kg pero estoy muy sano.", isTruth: false, expl: "VERDAD (Rechazo). Aunque estés sano, por ley y seguridad del donante, el peso mínimo estricto es de 50 kg." },
+                { statement: "Tomar antibióticos me impide donar hoy.", isTruth: true, expl: "¡VERDAD! Si estás tomando antibióticos es porque tienes una infección activa. Debes esperar a terminar el tratamiento." }
+            ],
+            // Nivel 3: Triaje Complejo (8 Pacientes)
+            level3: [
+                { age: 19, weight: "52kg", history: "Desayunó tostadas. Sin historial médico.", valid: true, expl: "APROBADO. Cumple edad, peso y no está en ayunas." },
+                { age: 17, weight: "70kg", history: "Tiene permiso firmado de sus padres.", valid: false, expl: "RECHAZADO. La mayoría de edad (18) es obligatoria en España para donar sangre, sin excepciones parentales." },
+                { age: 34, weight: "85kg", history: "Fue al dentista ayer para una limpieza bucal.", valid: true, expl: "APROBADO. Una limpieza o empaste sencillo solo requiere esperar 24h (al día siguiente ya se puede)." },
+                { age: 28, weight: "60kg", history: "Volvió de vacaciones de Punta Cana hace 15 días.", valid: false, expl: "RECHAZADO. Zonas tropicales como Rep. Dominicana suelen requerir un periodo de exclusión de 1 a 6 meses por riesgo de malaria/dengue." },
+                { age: 45, weight: "78kg", history: "Toma paracetamol ocasional para dolor de espalda.", valid: true, expl: "APROBADO. Analgésicos simples como paracetamol o ibuprofeno no suelen impedir la donación." },
+                { age: 22, weight: "55kg", history: "Se hizo un tatuaje pequeño en la muñeca hace 3 meses.", valid: false, expl: "RECHAZADO. Faltan 1 mes más. La normativa exige esperar 4 meses tras cualquier tatuaje." },
+                { age: 50, weight: "90kg", history: "Tuvo hepatitis A cuando era niño (10 años).", valid: true, expl: "APROBADO. La Hepatitis A pasada en la infancia no excluye. Lo que excluye es la Hepatitis B o C activas o posteriores a los 11 años." },
+                { age: 30, weight: "65kg", history: "Se siente un poco resfriado hoy.", valid: false, expl: "RECHAZADO. El donante debe encontrarse bien de salud en el momento. Si hay síntomas gripales, mejor esperar." }
+            ]
+        };
+
+        class GameController {
+            constructor() {
+                this.state = {
+                    lives: 3,
+                    bloodMl: 0,
+                    unlockedLevel: 1,
+                    currentLevel: 0,
+                    qIndex: 0,
+                    isProcessing: false,
+                    comboCount: 0,
+                    maxBlood: 2000 // Objetivo visual
+                };
+                
+                this.dom = {
+                    screens: {
+                        start: document.getElementById('screen-start'),
+                        map: document.getElementById('screen-map'),
+                        quiz: document.getElementById('game-quiz'),
+                        binary: document.getElementById('game-binary'),
+                        triage: document.getElementById('game-triage'),
+                        end: document.getElementById('screen-end')
+                    },
+                    statsPanel: document.getElementById('stats-panel'),
+                    livesContainer: document.getElementById('lives-container'),
+                    bloodFill: document.getElementById('blood-fill'),
+                    scoreVal: document.getElementById('score-val'),
+                    comboBadge: document.getElementById('combo-badge'),
+                    feedbackModal: document.getElementById('feedback-modal'),
+                    feedbackTitle: document.getElementById('feedback-title'),
+                    feedbackMsg: document.getElementById('feedback-msg'),
+                    feedbackIconContainer: document.getElementById('feedback-icon-container')
+                };
+
+                this.init();
+            }
+
+            init() {
+                this.updateStatsUI();
+            }
+
+            // --- NAVIGATION ---
+            showScreen(name) {
+                // Ocultar todas
+                Object.values(this.dom.screens).forEach(el => {
+                    if(el) el.classList.add('hidden');
+                });
+                // Mostrar objetivo
+                const target = this.dom.screens[name];
+                if(target) {
+                    target.classList.remove('hidden');
+                    // Reiniciar animaciones CSS clonando el nodo (truco simple) o quitando/poniendo clases
+                    target.classList.remove('animate-enter-up');
+                    void target.offsetWidth; // trigger reflow
+                    target.classList.add('animate-enter-up');
+                }
+            }
+
+            goToMap() {
+                this.showScreen('map');
+                this.dom.statsPanel.classList.remove('hidden');
+                this.dom.statsPanel.classList.add('flex');
+                this.updateMapUI();
+            }
+
+            updateMapUI() {
+                for (let i = 1; i <= 3; i++) {
+                    const card = document.getElementById(`level-${i}-card`);
+                    if(!card) continue;
+                    
+                    const badge = card.querySelector('.level-badge');
+                    const statusText = card.querySelector('.status-text');
+                    const cardContent = card.querySelector('.card-content');
+                    const titleBadge = card.querySelector('span.rounded'); // El badge de tipo (Quiz, etc)
+
+                    // Reset clases base
+                    card.classList.remove('locked', 'unlocked');
+                    cardContent.classList.remove('opacity-60', 'cursor-not-allowed');
+                    card.onclick = null;
+                    
+                    if (i < this.state.unlockedLevel) {
+                        // Completado
+                        badge.classList.replace('bg-gray-300', 'bg-green-500');
+                        badge.innerHTML = "✓";
+                        statusText.innerText = "COMPLETADO";
+                        statusText.classList.replace('text-gray-400', 'text-green-600');
+                        // Efecto visual de completado
+                        cardContent.classList.add('border-green-200', 'bg-green-50/30');
+                        
+                    } else if (i === this.state.unlockedLevel) {
+                        // Actual
+                        card.classList.add('unlocked');
+                        badge.classList.replace('bg-gray-300', 'bg-blood-primary');
+                        badge.innerHTML = i;
+                        statusText.innerText = "DISPONIBLE";
+                        statusText.classList.replace('text-gray-400', 'text-blood-primary');
+                        // Glow effect
+                        cardContent.classList.add('ring-2', 'ring-blood-primary', 'ring-offset-2');
+                        card.onclick = () => this.startLevel(i);
+
+                    } else {
+                        // Bloqueado
+                        card.classList.add('locked');
+                        badge.innerHTML = i;
+                        badge.classList.add('bg-gray-300');
+                        statusText.innerText = "BLOQUEADO";
+                        cardContent.classList.add('opacity-60', 'cursor-not-allowed');
+                    }
+                }
+            }
+
+            startLevel(level) {
+                this.state.currentLevel = level;
+                this.state.qIndex = 0;
+                this.state.comboCount = 0; // Reiniciar combo al empezar nivel
+                this.updateComboUI();
+                
+                if (level === 1) this.setupQuiz();
+                else if (level === 2) this.setupBinary();
+                else if (level === 3) this.setupTriage();
+            }
+
+            // --- LEVEL 1: QUIZ ---
+            setupQuiz() {
+                this.showScreen('quiz');
+                this.renderQuiz();
+            }
+
+            renderQuiz() {
+                const data = GAME_DATA.level1[this.state.qIndex];
+                if(!data) return;
+
+                // Actualizar barra de progreso
+                const pct = ((this.state.qIndex) / GAME_DATA.level1.length) * 100;
+                document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+                document.getElementById('quiz-counter').innerText = `${this.state.qIndex + 1}/${GAME_DATA.level1.length}`;
+                
+                document.getElementById('quiz-question').innerText = data.q;
+                
+                const container = document.getElementById('quiz-options');
+                container.innerHTML = '';
+                
+                data.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-4 rounded-xl border border-gray-200 bg-white hover:border-blue-500 hover:bg-blue-50 transition font-medium text-gray-700 shadow-sm relative overflow-hidden group";
+                    btn.innerHTML = `<span class="relative z-10">${opt}</span>`;
+                    btn.onclick = () => this.checkAnswer(idx === data.correct, data.expl);
+                    container.appendChild(btn);
+                });
+            }
+
+            // --- LEVEL 2: MYTHS ---
+            setupBinary() {
+                this.showScreen('binary');
+                this.renderBinary();
+            }
+
+            renderBinary() {
+                const data = GAME_DATA.level2[this.state.qIndex];
+                if(!data) return;
+                document.getElementById('binary-statement').innerText = `"${data.statement}"`;
+            }
+
+            handleBinary(userResponse) {
+                const data = GAME_DATA.level2[this.state.qIndex];
+                // El usuario debe adivinar si es Verdad (True) o Mito (False)
+                // OJO: En la logica anterior, isTruth significaba "Es cierto". 
+                // Si el usuario pulsa "Es Verdad" (true) y isTruth es true -> Correcto.
+                // Si el usuario pulsa "Es Mito" (false) y isTruth es false -> Correcto.
+                const isCorrect = (userResponse === data.isTruth);
+                
+                // Texto feedback personalizado
+                let prefix = isCorrect ? "¡Bien visto!" : "¡Cuidado!";
+                // Si era un mito y falló: "En realidad era un mito". Si era verdad y falló: "Es totalmente cierto".
+                
+                this.checkAnswer(isCorrect, data.expl);
+            }
+
+            // --- LEVEL 3: TRIAGE ---
+            setupTriage() {
+                this.showScreen('triage');
+                this.renderTriage();
+            }
+
+            renderTriage() {
+                const data = GAME_DATA.level3[this.state.qIndex];
+                if(!data) return;
+
+                // Reset stamp
+                const stamp = document.getElementById('triage-stamp');
+                stamp.className = "hidden absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-black text-6xl uppercase tracking-widest opacity-0 z-20 pointer-events-none";
+                
+                // Random ID
+                document.getElementById('triage-id').innerText = Math.floor(Math.random() * 899 + 100);
+                document.getElementById('triage-age').innerText = `${data.age} años`;
+                document.getElementById('triage-weight').innerText = data.weight;
+                document.getElementById('triage-history').innerText = data.history;
+                
+                const emojis = ["👨‍🎓", "👩‍🔧", "🧑‍🏫", "👩‍⚕️", "👴", "👱‍♀️", "🧔", "🧑‍🦰"];
+                document.getElementById('triage-avatar').innerText = emojis[this.state.qIndex % emojis.length];
+            }
+
+            handleTriage(approved) {
+                if(this.state.isProcessing) return;
+                
+                const data = GAME_DATA.level3[this.state.qIndex];
+                const isCorrect = (approved === data.valid);
+
+                // Visual Stamp Effect antes del feedback modal
+                const stamp = document.getElementById('triage-stamp');
+                stamp.innerText = approved ? "APTO" : "RECHAZADO";
+                stamp.classList.remove('hidden', 'stamp-approved', 'stamp-rejected');
+                stamp.classList.add(approved ? 'stamp-approved' : 'stamp-rejected');
+                stamp.style.animation = 'stamp 0.4s forwards';
+
+                // Pequeño delay para ver el sello
+                this.state.isProcessing = true;
+                setTimeout(() => {
+                    this.state.isProcessing = false;
+                    this.checkAnswer(isCorrect, data.expl);
+                }, 800);
+            }
+
+            // --- CORE LOGIC ---
+
+            checkAnswer(isCorrect, explanation) {
+                if(this.state.isProcessing) return;
+                this.state.isProcessing = true;
+
+                if (isCorrect) {
+                    // Combo System
+                    this.state.comboCount++;
+                    let bonus = this.state.comboCount > 1 ? 50 : 0;
+                    let basePoints = 150;
+                    this.state.bloodMl += (basePoints + bonus);
+                    
+                    this.updateComboUI();
+                    this.showFeedback(true, explanation);
+                } else {
+                    this.state.lives--;
+                    this.state.comboCount = 0; // Reset combo
+                    this.updateComboUI();
+                    
+                    this.updateStatsUI();
+                    
+                    if (this.state.lives <= 0) {
+                        this.showFeedback(false, "El equipo médico ha cometido demasiados errores críticos. Debemos reiniciar la formación.");
+                    } else {
+                        this.showFeedback(false, explanation);
+                    }
+                }
+            }
+
+            updateComboUI() {
+                const badge = this.dom.comboBadge;
+                if(this.state.comboCount > 1) {
+                    badge.classList.remove('hidden');
+                    badge.innerText = `x${this.state.comboCount} COMBO!`;
+                    // Reset animation
+                    badge.classList.remove('animate-bounce');
+                    void badge.offsetWidth;
+                    badge.classList.add('animate-bounce');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            showFeedback(success, text) {
+                const modal = this.dom.feedbackModal;
+                const iconCont = this.dom.feedbackIconContainer;
+                const title = this.dom.feedbackTitle;
+                
+                modal.classList.remove('hidden');
+                this.dom.feedbackMsg.innerText = text;
+
+                if (success) {
+                    iconCont.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner bg-green-100 text-green-600";
+                    iconCont.innerHTML = "✅";
+                    title.innerText = "¡Correcto!";
+                    title.className = "text-2xl font-extrabold mb-2 text-green-600";
+                } else {
+                    iconCont.className = "w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 shadow-inner bg-red-100 text-red-600";
+                    iconCont.innerHTML = this.state.lives <= 0 ? "💀" : "❌";
+                    title.innerText = this.state.lives <= 0 ? "¡Formación Fallida!" : "¡Incorrecto!";
+                    title.className = "text-2xl font-extrabold mb-2 text-red-600";
+                }
+            }
+
+            closeFeedback() {
+                this.dom.feedbackModal.classList.add('hidden');
+                this.state.isProcessing = false;
+                this.updateStatsUI();
+
+                if (this.state.lives <= 0) {
+                    this.resetGame();
+                    return;
+                }
+
+                this.state.qIndex++;
+                
+                // Check Level Completion
+                let maxQ = 0;
+                if(this.state.currentLevel === 1) maxQ = GAME_DATA.level1.length;
+                else if(this.state.currentLevel === 2) maxQ = GAME_DATA.level2.length;
+                else if(this.state.currentLevel === 3) maxQ = GAME_DATA.level3.length;
+
+                if (this.state.qIndex >= maxQ) {
+                    // Level Complete
+                    if(this.state.unlockedLevel === this.state.currentLevel) {
+                        this.state.unlockedLevel++;
+                    }
+
+                    if (this.state.unlockedLevel > 3) {
+                        this.endGame();
+                    } else {
+                        this.goToMap();
+                    }
+                } else {
+                    // Next Question
+                    if(this.state.currentLevel === 1) this.renderQuiz();
+                    else if(this.state.currentLevel === 2) this.renderBinary();
+                    else if(this.state.currentLevel === 3) this.renderTriage();
+                }
+            }
+
+            endGame() {
+                this.showScreen('end');
+                document.getElementById('end-score').innerText = this.state.bloodMl;
+                
+                let rank = "Voluntario";
+                // Max points aprox: (5+6+8)*150 = 2850 + combos
+                if(this.state.bloodMl > 3000) rank = "Leyenda del IES Arucas";
+                else if(this.state.bloodMl > 2200) rank = "Coordinador Jefe";
+                else if(this.state.bloodMl > 1500) rank = "Enfermero Experto";
+                
+                document.getElementById('end-rank').innerText = rank;
+            }
+
+            resetGame() {
+                this.state = {
+                    lives: 3,
+                    bloodMl: 0,
+                    unlockedLevel: 1,
+                    currentLevel: 0,
+                    qIndex: 0,
+                    isProcessing: false,
+                    comboCount: 0,
+                    maxBlood: 3200 // Ajustado a más preguntas
+                };
+                this.showScreen('start');
+                this.dom.statsPanel.classList.add('hidden');
+                this.updateStatsUI();
+            }
+
+            updateStatsUI() {
+                // Vidas
+                let heartsHTML = '';
+                for(let i=0; i<3; i++) {
+                    if(i < this.state.lives) heartsHTML += '<span class="text-blood-primary">❤️</span>';
+                    else heartsHTML += '<span class="text-gray-300 opacity-50">💔</span>';
+                }
+                this.dom.livesContainer.innerHTML = heartsHTML;
+
+                // Sangre
+                this.dom.scoreVal.innerText = this.state.bloodMl;
+                const pct = Math.min(100, (this.state.bloodMl / this.state.maxBlood) * 100);
+                this.dom.bloodFill.style.height = `${pct}%`;
+            }
+        }
+
+        // START
+        const game = new GameController();
+    </script>
+</body>
+</html>
